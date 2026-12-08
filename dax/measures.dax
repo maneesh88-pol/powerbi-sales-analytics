@@ -1,0 +1,30 @@
+Total Revenue =
+SUM ( fact_sales[revenue] )
+
+Total Profit =
+SUMX ( fact_sales, fact_sales[revenue] - fact_sales[cost] )
+
+Profit Margin % =
+DIVIDE ( [Total Profit], [Total Revenue], 0 )
+
+Order Count =
+DISTINCTCOUNT ( fact_sales[order_id] )
+
+Average Order Value =
+DIVIDE ( [Total Revenue], [Order Count], 0 )
+
+Revenue YTD =
+TOTALYTD ( [Total Revenue], dim_date[date_key] )
+
+Revenue Previous Year =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[date_key] ) )
+
+Revenue Growth % =
+DIVIDE ( [Total Revenue] - [Revenue Previous Year], [Revenue Previous Year], 0 )
+
+Return Rate % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_sales ), fact_sales[returned] = TRUE () ),
+    COUNTROWS ( fact_sales ),
+    0
+)
